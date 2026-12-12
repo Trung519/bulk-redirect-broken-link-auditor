@@ -1,0 +1,172 @@
+{
+  "actorSpecification": 1,
+  "title": "Bulk Redirect Chain, Status & Broken Link Audit Results",
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "url": { "type": "string", "title": "Audited URL" },
+      "inputUrl": { "type": "string", "title": "Original Input" },
+      "finalUrl": { "type": "string", "title": "Final URL" },
+      "status": { "type": "string", "title": "Audit Status" },
+      "initialStatusCode": { "type": "number", "title": "Initial Status" },
+      "finalStatusCode": { "type": "number", "title": "Final Status" },
+      "hopCount": { "type": "number", "title": "Redirect Hops" },
+      "isRedirectChain": { "type": "boolean", "title": "Redirect Chain (>=2)" },
+      "redirectTypes": { "type": "array", "title": "Redirect Status Codes" },
+      "hasPermanentRedirect": { "type": "boolean", "title": "Has 301/308" },
+      "hasTemporaryRedirect": { "type": "boolean", "title": "Has 302/303/307" },
+      "httpToHttpsUpgrade": { "type": "boolean", "title": "HTTP->HTTPS" },
+      "httpsToHttpDowngrade": { "type": "boolean", "title": "HTTPS->HTTP" },
+      "crossDomainRedirect": { "type": "boolean", "title": "Cross-Domain" },
+      "redirectLoop": { "type": "boolean", "title": "Redirect Loop" },
+      "exceededMaxRedirects": { "type": "boolean", "title": "Max Hops Exceeded" },
+      "ssrfBlocked": { "type": "boolean", "title": "SSRF Blocked" },
+      "isBroken": { "type": "boolean", "title": "Broken URL" },
+      "hops": { "type": "array", "title": "Redirect Hop Trace" },
+      "contentType": { "type": "string", "title": "Content-Type" },
+      "title": { "type": ["string", "null"], "title": "HTML Title" },
+      "canonicalUrl": { "type": ["string", "null"], "title": "Canonical URL" },
+      "canonicalMatchesFinal": { "type": ["boolean", "null"], "title": "Canonical Matches Final" },
+      "metaRobots": { "type": ["string", "null"], "title": "Meta Robots" },
+      "xRobotsTag": { "type": ["string", "null"], "title": "X-Robots-Tag" },
+      "isIndexable": { "type": "boolean", "title": "Indexable" },
+      "metaRefreshUrl": { "type": ["string", "null"], "title": "Meta Refresh URL" },
+      "ttfbMs": { "type": "number", "title": "TTFB (ms)" },
+      "totalDurationMs": { "type": "number", "title": "Total Duration (ms)" },
+      "responseBytes": { "type": "number", "title": "Response Bytes" },
+      "bodyTruncated": { "type": "boolean", "title": "Body Truncated (1.5MB cap)" },
+      "issueSeverity": { "type": "string", "title": "Severity" },
+      "issues": { "type": "array", "title": "Issues" },
+      "error": { "type": ["string", "null"], "title": "Error" },
+      "pageLinksCheckedCount": { "type": "number", "title": "Page Links Checked" },
+      "brokenLinksCount": { "type": "number", "title": "Broken Page Links" },
+      "brokenLinks": { "type": "array", "title": "Broken Page Links Detail" },
+      "auditedAt": { "type": "string", "title": "Audited At (ISO)" }
+    },
+    "required": [
+      "url",
+      "finalUrl",
+      "status",
+      "initialStatusCode",
+      "finalStatusCode",
+      "hopCount",
+      "issueSeverity",
+      "issues"
+    ]
+  },
+  "views": {
+    "overview": {
+      "title": "URL Health Overview",
+      "transformation": {
+        "fields": [
+          "url",
+          "initialStatusCode",
+          "finalStatusCode",
+          "hopCount",
+          "isRedirectChain",
+          "redirectLoop",
+          "isBroken",
+          "finalUrl",
+          "canonicalMatchesFinal",
+          "isIndexable",
+          "ttfbMs",
+          "issueSeverity",
+          "issues"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "url": { "label": "URL", "format": "text" },
+          "initialStatusCode": { "label": "Init Code", "format": "number" },
+          "finalStatusCode": { "label": "Final Code", "format": "number" },
+          "hopCount": { "label": "Hops", "format": "number" },
+          "isRedirectChain": { "label": "Chain", "format": "boolean" },
+          "redirectLoop": { "label": "Loop", "format": "boolean" },
+          "isBroken": { "label": "Broken", "format": "boolean" },
+          "finalUrl": { "label": "Final URL", "format": "text" },
+          "canonicalMatchesFinal": { "label": "Canonical OK", "format": "boolean" },
+          "isIndexable": { "label": "Indexable", "format": "boolean" },
+          "ttfbMs": { "label": "TTFB (ms)", "format": "number" },
+          "issueSeverity": { "label": "Severity", "format": "text" },
+          "issues": { "label": "Issues", "format": "array" }
+        }
+      }
+    },
+    "redirectsAndErrors": {
+      "title": "Redirect Chains & Errors",
+      "transformation": {
+        "fields": [
+          "url",
+          "initialStatusCode",
+          "finalStatusCode",
+          "hopCount",
+          "redirectTypes",
+          "httpToHttpsUpgrade",
+          "hasTemporaryRedirect",
+          "redirectLoop",
+          "isBroken",
+          "finalUrl",
+          "hops",
+          "issues",
+          "error"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "url": { "label": "URL", "format": "text" },
+          "initialStatusCode": { "label": "Init Code", "format": "number" },
+          "finalStatusCode": { "label": "Final Code", "format": "number" },
+          "hopCount": { "label": "Hops", "format": "number" },
+          "redirectTypes": { "label": "3xx Codes", "format": "array" },
+          "httpToHttpsUpgrade": { "label": "HTTP->HTTPS", "format": "boolean" },
+          "hasTemporaryRedirect": { "label": "Temp 302/307", "format": "boolean" },
+          "redirectLoop": { "label": "Loop", "format": "boolean" },
+          "isBroken": { "label": "Broken", "format": "boolean" },
+          "finalUrl": { "label": "Final URL", "format": "text" },
+          "hops": { "label": "Hop Trace", "format": "array" },
+          "issues": { "label": "Issues", "format": "array" },
+          "error": { "label": "Error", "format": "text" }
+        }
+      }
+    },
+    "seoAndLinks": {
+      "title": "SEO Canonicals & Page Links",
+      "transformation": {
+        "fields": [
+          "url",
+          "finalUrl",
+          "finalStatusCode",
+          "title",
+          "canonicalUrl",
+          "canonicalMatchesFinal",
+          "metaRobots",
+          "xRobotsTag",
+          "isIndexable",
+          "pageLinksCheckedCount",
+          "brokenLinksCount",
+          "brokenLinks"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "url": { "label": "URL", "format": "text" },
+          "finalUrl": { "label": "Final URL", "format": "text" },
+          "finalStatusCode": { "label": "Status", "format": "number" },
+          "title": { "label": "Title", "format": "text" },
+          "canonicalUrl": { "label": "Canonical URL", "format": "text" },
+          "canonicalMatchesFinal": { "label": "Canonical Match", "format": "boolean" },
+          "metaRobots": { "label": "Meta Robots", "format": "text" },
+          "xRobotsTag": { "label": "X-Robots-Tag", "format": "text" },
+          "isIndexable": { "label": "Indexable", "format": "boolean" },
+          "pageLinksCheckedCount": { "label": "Links Checked", "format": "number" },
+          "brokenLinksCount": { "label": "Broken Links", "format": "number" },
+          "brokenLinks": { "label": "Broken Links Detail", "format": "array" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Bulk Redirect Chain & Broken Link Audit Output",
+  "description": "Structured per-URL redirect chains, HTTP status diagnostics, SEO canonical & indexability checks, broken page links, and AUDIT_SUMMARY.",
+  "type": "object",
+  "properties": {
+    "overview": {
+      "type": "string",
+      "title": "URL Health Overview",
+      "description": "Initial & final HTTP status, redirect hop counts, canonical alignment, indexability, TTFB, severity, and detected issues.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    },
+    "redirectsAndErrors": {
+      "type": "string",
+      "title": "Redirect Chains & Errors",
+      "description": "Detailed hop-by-hop redirect chains, temporary vs permanent redirects, HTTP->HTTPS upgrades, redirect loops, and broken URLs.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=redirectsAndErrors"
+    },
+    "seoAndLinks": {
+      "type": "string",
+      "title": "SEO Canonicals & Page Links",
+      "description": "HTML title, canonical URL comparison, meta robots, X-Robots-Tag, indexability, and broken on-page <a href> links.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=seoAndLinks"
+    },
+    "fullDataset": {
+      "type": "string",
+      "title": "Full Audit JSON Dataset",
+      "description": "Complete raw audit JSON including full hop arrays, headers, SEO tags, and broken link details.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?format=json"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run Audit Summary",
+      "description": "Aggregate counts for broken URLs, redirect chains, loops, non-indexable pages, and canonical mismatches.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/AUDIT_SUMMARY"
+    }
+  }
+}

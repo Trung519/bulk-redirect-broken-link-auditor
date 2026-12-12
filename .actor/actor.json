@@ -1,0 +1,17 @@
+{
+  "actorSpecification": 1,
+  "name": "bulk-redirect-broken-link-auditor",
+  "title": "Bulk Redirect Chain, Status & Broken Link Auditor",
+  "description": "Ultra-fast HTTP-only bulk URL auditor: trace full redirect chains (301/302/307/308), detect redirect loops and 4xx/5xx broken destinations, verify HTTP-to-HTTPS upgrades, check SEO canonicals & robots indexability, auto-expand sitemap.xml, and audit on-page broken links.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

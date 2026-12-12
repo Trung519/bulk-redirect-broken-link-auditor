@@ -1,0 +1,95 @@
+{
+  "title": "Bulk Redirect Chain, Status & Broken Link Auditor Input",
+  "description": "Provide URLs, startUrls, or a sitemap.xml URL to trace redirect chains (up to 10 hops), catch redirect loops, verify HTTP->HTTPS upgrades, check SEO canonical/noindex tags, and optionally audit on-page broken links.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "urls": {
+      "title": "URLs to audit",
+      "type": "array",
+      "description": "List of HTTP/HTTPS URLs or domains to trace and audit. Automatically deduplicated while preserving http:// vs https:// differences.",
+      "editor": "stringList",
+      "prefill": [
+        "http://github.com",
+        "https://apify.com",
+        "https://apify.com/this-page-should-not-exist-404-check"
+      ]
+    },
+    "startUrls": {
+      "title": "Start URLs (Apify request list format, optional)",
+      "type": "array",
+      "description": "Optional list of URL objects in standard Apify requestListSources format. Merged and deduplicated with URLs to audit.",
+      "editor": "requestListSources"
+    },
+    "sitemapUrl": {
+      "title": "Sitemap XML URL (optional)",
+      "type": "string",
+      "description": "Optional sitemap.xml or sitemap index URL (e.g. https://example.com/sitemap.xml) to auto-expand URLs up to Max URLs.",
+      "editor": "textfield"
+    },
+    "maxUrls": {
+      "sectionCaption": "Scope & Redirect Controls",
+      "title": "Max URLs to audit",
+      "type": "integer",
+      "description": "Upper limit on unique URLs audited in a single run (including sitemap-expanded URLs).",
+      "default": 500,
+      "minimum": 1,
+      "maximum": 50000
+    },
+    "maxRedirects": {
+      "title": "Max redirect hops",
+      "type": "integer",
+      "description": "Maximum manual redirect hops traced per URL before stopping (hard capped at 10).",
+      "default": 10,
+      "minimum": 1,
+      "maximum": 10
+    },
+    "concurrency": {
+      "title": "Concurrency",
+      "type": "integer",
+      "description": "Number of URLs audited in parallel.",
+      "default": 10,
+      "minimum": 1,
+      "maximum": 30
+    },
+    "timeoutMs": {
+      "title": "Request timeout (ms)",
+      "type": "integer",
+      "description": "HTTP timeout in milliseconds per request hop.",
+      "default": 10000,
+      "minimum": 2000,
+      "maximum": 30000
+    },
+    "slowResponseThresholdMs": {
+      "title": "Slow TTFB threshold (ms)",
+      "type": "integer",
+      "description": "Time-to-first-byte threshold in milliseconds above which a slow_response warning is flagged.",
+      "default": 2000,
+      "minimum": 500,
+      "maximum": 20000
+    },
+    "checkPageLinks": {
+      "sectionCaption": "On-Page Broken Link Audit",
+      "title": "Check on-page <a href> links",
+      "type": "boolean",
+      "description": "When enabled on HTML 200 pages, extracts internal and external <a href> links and checks each for 4xx/5xx/network errors.",
+      "default": false
+    },
+    "maxLinksPerPage": {
+      "title": "Max links checked per page",
+      "type": "integer",
+      "description": "Maximum unique <a href> links checked per HTML page when Check on-page links is enabled.",
+      "default": 25,
+      "minimum": 1,
+      "maximum": 100
+    },
+    "userAgent": {
+      "sectionCaption": "Advanced Options",
+      "title": "HTTP User-Agent",
+      "type": "string",
+      "description": "User-Agent header sent during public HTTP/HTTPS requests.",
+      "editor": "textfield",
+      "default": "Mozilla/5.0 (compatible; BulkRedirectLinkAuditor/1.0; +https://apify.com)"
+    }
+  }
+}
